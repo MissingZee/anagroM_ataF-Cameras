@@ -10,9 +10,9 @@ bool sd_sign = false;              // Check sd status
 camera_fb_t *fb;
 int w;
 int h;
-char letter='X';
 byte TxByte = 0x0;
 #define SERIALMODE 0
+#define SMILEY 0
 //For sending letters to the arduino
 void I2C_TxHandler(void){ //Not important for understanding
   Wire.write(TxByte);
@@ -21,6 +21,7 @@ void I2C_TxHandler(void){ //Not important for understanding
 //Send picture to pc and letter to arduino
 void photo_save() { //Not important for understanding
   fb = esp_camera_fb_get();
+  char letter='X';
   int sumWhite=0;
   int sumBlack=0;
   int border=50;
@@ -87,8 +88,8 @@ void writePix(int x,int y,int Y){
 }
 
 //Display letter on pc screen
-void showLetter(int xtl, int ytl, char letter){
-  if(letter=='H'){
+void showLetter(int xtl, int ytl, char input){
+  if(input=='H'){
     writePix(xtl+0,ytl+0,0);
     writePix(xtl+1,ytl+0,255);
     writePix(xtl+2,ytl+0,255);
@@ -115,7 +116,7 @@ void showLetter(int xtl, int ytl, char letter){
     writePix(xtl+3,ytl+4,255);
     writePix(xtl+4,ytl+4,0);
   }
-  else if(letter=='S'){
+  else if(input=='S'){
     writePix(xtl+0,ytl+0,0);
     writePix(xtl+1,ytl+0,0);
     writePix(xtl+2,ytl+0,0);
@@ -142,7 +143,7 @@ void showLetter(int xtl, int ytl, char letter){
     writePix(xtl+3,ytl+4,0);
     writePix(xtl+4,ytl+4,0);
   }
-  else if(letter=='U'){
+  else if(input=='U'){
     writePix(xtl+0,ytl+0,0);
     writePix(xtl+1,ytl+0,255);
     writePix(xtl+2,ytl+0,255);
@@ -169,7 +170,7 @@ void showLetter(int xtl, int ytl, char letter){
     writePix(xtl+3,ytl+4,0);
     writePix(xtl+4,ytl+4,0);
   }
-  else if(letter=='R'){
+  else if(input=='R'){
     writePix(xtl+0,ytl+0,0);
     writePix(xtl+1,ytl+0,0);
     writePix(xtl+2,ytl+0,0);
@@ -196,7 +197,7 @@ void showLetter(int xtl, int ytl, char letter){
     writePix(xtl+3,ytl+4,0);
     writePix(xtl+4,ytl+4,255);
   }
-  else if(letter=='Y'){
+  else if(input=='Y'){
     writePix(xtl+0,ytl+0,0);
     writePix(xtl+1,ytl+0,255);
     writePix(xtl+2,ytl+0,255);
@@ -223,7 +224,7 @@ void showLetter(int xtl, int ytl, char letter){
     writePix(xtl+3,ytl+4,255);
     writePix(xtl+4,ytl+4,255);
   }
-  else if(letter=='G'){
+  else if(input=='G'){
     writePix(xtl+0,ytl+0,0);
     writePix(xtl+1,ytl+0,0);
     writePix(xtl+2,ytl+0,0);
@@ -250,7 +251,7 @@ void showLetter(int xtl, int ytl, char letter){
     writePix(xtl+3,ytl+4,0);
     writePix(xtl+4,ytl+4,0);
   }
-  else if(letter=='B'){
+  else if(input=='B'){
     writePix(xtl+0,ytl+0,0);
     writePix(xtl+1,ytl+0,0);
     writePix(xtl+2,ytl+0,0);
@@ -274,6 +275,33 @@ void showLetter(int xtl, int ytl, char letter){
     writePix(xtl+0,ytl+4,0);
     writePix(xtl+1,ytl+4,0);
     writePix(xtl+2,ytl+4,0);
+    writePix(xtl+3,ytl+4,0);
+    writePix(xtl+4,ytl+4,0);
+  }
+  else if(input=='W'){
+    writePix(xtl+0,ytl+0,0);
+    writePix(xtl+1,ytl+0,255);
+    writePix(xtl+2,ytl+0,255);
+    writePix(xtl+3,ytl+0,255);
+    writePix(xtl+4,ytl+0,0);
+    writePix(xtl+0,ytl+1,0);
+    writePix(xtl+1,ytl+1,255);
+    writePix(xtl+2,ytl+1,0);
+    writePix(xtl+3,ytl+1,255);
+    writePix(xtl+4,ytl+1,0);
+    writePix(xtl+0,ytl+2,0);
+    writePix(xtl+1,ytl+2,255);
+    writePix(xtl+2,ytl+2,0);
+    writePix(xtl+3,ytl+2,255);
+    writePix(xtl+4,ytl+2,0);
+    writePix(xtl+0,ytl+3,0);
+    writePix(xtl+1,ytl+3,255);
+    writePix(xtl+2,ytl+3,0);
+    writePix(xtl+3,ytl+3,255);
+    writePix(xtl+4,ytl+3,0);
+    writePix(xtl+0,ytl+4,0);
+    writePix(xtl+1,ytl+4,0);
+    writePix(xtl+2,ytl+4,255);
     writePix(xtl+3,ytl+4,0);
     writePix(xtl+4,ytl+4,0);
   }
@@ -306,13 +334,64 @@ void showLetter(int xtl, int ytl, char letter){
   }
 }
 //checks inside the size of a given segment if it is mostly white or black
-char checkSegmentColour(int xbl, int ybl, int xtr, int ytr){ //x-coordinate-bottom-left etc.
+char checkSegment(int blcx, int blcy, int trcx, int trcy){ //x-coordinate-bottom-left etc.
+  int height=blcy-trcy;
+  int width=trcx-blcx;
+  int temp=0;
+  int avg=0;
+  int tempAvg=0;
+  int border=210;
+  for(int y=trcy;y<=blcy;y++){
+    for(int x=blcx;x<=trcx;x++){
+      int pixColor=0;
+      if(askPix(x,y)>80){pixColor=255;}
+      else{pixColor=0;}
+      tempAvg=((tempAvg*temp)+pixColor)/(temp+1);
+      temp++;
+    }
+  }
+  avg=tempAvg;
+  int highest = trcy;
+  int lowest = blcy;
+  int rightest = trcx;
+  int leftest = blcx;
+  for(int x=leftest;x<=rightest;x++){
+    writePix(x,highest,200);
+    writePix(x,lowest,200);
+  }
+  for(int y=highest;y<=lowest;y++){
+    writePix(rightest,y,200);
+    writePix(leftest,y,200);
+  }
+  if(avg>border){
+    return 'W';
+    /*for(int y=trcy;y<=blcy;y++){
+      for(int x=blcx;x<=trcx;x++){
+        int tempCol=askPix(x,y)+50;
+        if(tempCol>250){tempCol=250;}
+        writePix(x,y,tempCol);
+      }
+    }*/
+  }
+  else{
+    return 'S';
+    /*for(int y=trcy;y<=blcy;y++){
+      for(int x=blcx;x<=trcx;x++){
+        int tempCol=askPix(x,y)-50;
+        if(tempCol<0){tempCol=0;}
+        writePix(x,y,tempCol);
+      }
+    }*/
+  }
+}
+//determines the colour of a given segment, white excluded
+char checkSegmentColour(int blcx, int blcy, int trcx, int trcy){ //x-coordinate-bottom-left etc.
   long sumU = 0;
   long sumV = 0;
   long sumY = 0;
   int count = 0;
-  for(int x = xbl; x < xtr; x++){
-    for(int y = ytr; y < ybl; y++){
+  for(int x = blcx; x < trcx; x++){
+    for(int y = trcy; y < blcy; y++){
       sumU += get_U(x,y);
       sumV += get_V(x,y);
       sumY += askPix(x,y);
@@ -327,10 +406,10 @@ char checkSegmentColour(int xbl, int ybl, int xtr, int ytr){ //x-coordinate-bott
   Serial.println("U: " + String(avgU));
   Serial.println("V: " + String(avgV));
   #endif
-  int highest = ytr;
-  int lowest = ybl;
-  int rightest = xtr;
-  int leftest = xbl;
+  int highest = trcy;
+  int lowest = blcy;
+  int rightest = trcx;
+  int leftest = blcx;
   for(int x=leftest;x<=rightest;x++){
     writePix(x,highest,200);
     writePix(x,lowest,200);
@@ -355,6 +434,7 @@ char checkSegmentColour(int xbl, int ybl, int xtr, int ytr){ //x-coordinate-bott
     return 'Y';
   }
 }
+//Colour to Number
 int CtoN(char input){
   int output = 0;
   switch(input){
@@ -376,6 +456,7 @@ int CtoN(char input){
   }
   return output;
 }
+//for testing purposes: displays the colour of one entire detection box
 void colourCheck(){
   w=fb->width;
   h=fb->height;
@@ -469,14 +550,7 @@ void colourCheck(){
 char checkCognitive(){
   w=fb->width;
   h=fb->height;
-  int pixMin1;
-  int pixMin2;
-  int min1;
-  int min2;
-  int pixMax1;
-  int pixMax2;
-  int max1;
-  int max2;
+  int pixMin1, pixMin2, min1, min2, pixMax1, pixMax2, max1, max2;
   int tol=1;
   int goalMax=22; //20
   int goalMin=-37; //-35
@@ -544,6 +618,7 @@ char checkCognitive(){
   int blcy=lowest; //bottom-left-corner-y-coordinate
   int trcx=rightest; //top-right-corner-x-coordinate
   int trcy=highest; //top-right-corner-y-coordinate
+  char result = 'X';
   for(int x=leftest;x<=rightest;x++){
     writePix(x,highest,150);
     writePix(x,lowest,150);
@@ -553,7 +628,29 @@ char checkCognitive(){
     writePix(leftest,y,150);
   }
   if((width>70 || height>70) || (width<5 || height<5)){
-    return 'X';
+    result = 'X';
+  }
+  else if(SMILEY==1){
+    char seg1 = checkSegment(blcx+(width*0.3), blcy-(height*0.35), trcx-(width*0.3), trcy+(height*0.5));
+    char seg2 = checkSegment(blcx+(width*0.3), blcy-(height*0.1), trcx-(width*0.3), trcy+(height*0.75));
+    showLetter(0, 0, seg1);
+    showLetter(0, 6, seg2);
+    if(seg1=='S'){
+      if(seg2=='S'){
+        result = 'X';
+      }
+      else{
+        result = 'H';
+      }
+    }
+    else{
+      if(seg2=='S'){
+        result = 'U';
+      }
+      else{
+        result = 'S';
+      }
+    }
   }
   else{
     char seg1 = checkSegmentColour(blcx+(width*0.35), blcy-(height*0.9), trcx-(width*0.35), trcy);
@@ -562,13 +659,12 @@ char checkCognitive(){
     char seg4 = checkSegmentColour(blcx+(width*0.40), blcy-(height*0.6), trcx-(width*0.40), trcy+(height*0.3));
     char seg5 = checkSegmentColour(blcx+(width*0.40), blcy-(height*0.4), trcx-(width*0.40), trcy+(height*0.4));
     showLetter(0, 0, seg1);
-    showLetter(0, 5, seg2);
-    showLetter(0, 10, seg3);
-    showLetter(0, 15, seg4);
-    showLetter(0, 20, seg5);
+    showLetter(0, 6, seg2);
+    showLetter(0, 12, seg3);
+    showLetter(0, 18, seg4);
+    showLetter(0, 24, seg5);
     int preresult = 0;
     preresult+=(CtoN(seg1)+CtoN(seg2)+CtoN(seg3)+CtoN(seg4)+CtoN(seg5));
-    char result = 'X';
     if(preresult==0){
       result = 'U';
     }
@@ -581,9 +677,9 @@ char checkCognitive(){
     else{
       result = 'X';
     }
-    showLetter(91, 0, result);
-    return result;
   }
+  showLetter(91, 0, result);
+  return result;
 }
 
 void setup() { //Not important for understanding
