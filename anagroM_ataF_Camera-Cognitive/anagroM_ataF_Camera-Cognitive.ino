@@ -384,6 +384,30 @@ char checkSegment(int blcx, int blcy, int trcx, int trcy){ //x-coordinate-bottom
     }*/
   }
 }
+//checks inside the size of a given segment if it is mostly white or black
+double checkForWhite(int blcx, int blcy, int trcx, int trcy){ //x-coordinate-bottom-left etc.
+  double sumWhite = 0;
+  double count = 0;
+  for(int x = blcx; x < trcx; x++){
+    for(int y = trcy; y < blcy; y++){
+      if(askPix(x,y)>140){
+        sumWhite++;
+        //writePix(x,y,255);
+      }
+      else{
+        //writePix(x,y,0);
+      }
+      count++;
+    }
+  }
+  double percWhite = (sumWhite/count)*100;
+  #if SERIALMODE == 1
+  Serial.println("White: " + String(sumWhite));
+  Serial.println("Count: " + String(count));
+  Serial.println(("Percentage: " + String(percWhite));
+  #endif
+  return percWhite;
+}
 //determines the colour of a given segment, white excluded
 char checkSegmentColour(int blcx, int blcy, int trcx, int trcy){ //x-coordinate-bottom-left etc.
   long sumU = 0;
@@ -401,11 +425,11 @@ char checkSegmentColour(int blcx, int blcy, int trcx, int trcy){ //x-coordinate-
   int avgU=sumU/count;
   int avgV=sumV/count;
   int avgY=sumY/count;
-  #if SERIALMODE == 1
+  /*#if SERIALMODE == 1
   Serial.println("Y: " + String(avgY));
   Serial.println("U: " + String(avgU));
   Serial.println("V: " + String(avgV));
-  #endif
+  #endif*/
   int highest = trcy;
   int lowest = blcy;
   int rightest = trcx;
@@ -543,7 +567,7 @@ void colourCheck(){
     writePix(rightest,y,150);
     writePix(leftest,y,150);
   }
-  showLetter(0,0,checkSegmentColour(blcx, blcy, trcx, trcy));
+  checkForWhite(blcx, blcy, trcx, trcy);
 }
 
 //Searches for cognitive victims in the camera image
@@ -630,7 +654,7 @@ char checkCognitive(){
   if((width>70 || height>70) || (width<5 || height<5)){
     result = 'X';
   }
-  else if(SMILEY==1){
+  else if(checkForWhite(blcx, blcy, trcx, trcy)>50){
     char seg1 = checkSegment(blcx+(width*0.3), blcy-(height*0.35), trcx-(width*0.3), trcy+(height*0.5));
     char seg2 = checkSegment(blcx+(width*0.3), blcy-(height*0.1), trcx-(width*0.3), trcy+(height*0.75));
     showLetter(0, 0, seg1);
