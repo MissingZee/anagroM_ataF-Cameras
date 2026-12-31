@@ -12,8 +12,6 @@ int w;
 int h;
 char letter='X';
 byte TxByte = 0x0;
-bool segments[9];
-
 //For sending letters to the arduino
 void I2C_TxHandler(void){ //Not important for understanding
   Wire.write(TxByte);
@@ -26,204 +24,11 @@ void photo_save() { //Not important for understanding
 
   Serial.println(floorColour());
   letter = floorColour();
-  //showLetter(floorColour());
   TxByte = letter;
 
   //Serial.write(START_CODE, 4);
   //Serial.write(fb->buf, fb->len);
   esp_camera_fb_return(fb);
-}
-//Display letter on pc screen
-void showLetter(char letter){
-  if(letter=='H'){
-    writePix(0,0,255);
-    writePix(1,0,0);
-    writePix(2,0,0);
-    writePix(3,0,0);
-    writePix(4,0,255);
-    writePix(0,1,255);
-    writePix(1,1,0);
-    writePix(2,1,0);
-    writePix(3,1,0);
-    writePix(4,1,255);
-    writePix(0,2,255);
-    writePix(1,2,255);
-    writePix(2,2,255);
-    writePix(3,2,255);
-    writePix(4,2,255);
-    writePix(0,3,255);
-    writePix(1,3,0);
-    writePix(2,3,0);
-    writePix(3,3,0);
-    writePix(4,3,255);
-    writePix(0,4,255);
-    writePix(1,4,0);
-    writePix(2,4,0);
-    writePix(3,4,0);
-    writePix(4,4,255);
-  }
-  else if(letter=='S'){
-    writePix(0,0,255);
-    writePix(1,0,255);
-    writePix(2,0,255);
-    writePix(3,0,255);
-    writePix(4,0,255);
-    writePix(0,1,255);
-    writePix(1,1,0);
-    writePix(2,1,0);
-    writePix(3,1,0);
-    writePix(4,1,0);
-    writePix(0,2,255);
-    writePix(1,2,255);
-    writePix(2,2,255);
-    writePix(3,2,255);
-    writePix(4,2,255);
-    writePix(0,3,0);
-    writePix(1,3,0);
-    writePix(2,3,0);
-    writePix(3,3,0);
-    writePix(4,3,255);
-    writePix(0,4,255);
-    writePix(1,4,255);
-    writePix(2,4,255);
-    writePix(3,4,255);
-    writePix(4,4,255);
-  }
-  else if(letter=='U'){
-    writePix(0,0,255);
-    writePix(1,0,0);
-    writePix(2,0,0);
-    writePix(3,0,0);
-    writePix(4,0,255);
-    writePix(0,1,255);
-    writePix(1,1,0);
-    writePix(2,1,0);
-    writePix(3,1,0);
-    writePix(4,1,255);
-    writePix(0,2,0);
-    writePix(1,2,0);
-    writePix(2,2,0);
-    writePix(3,2,0);
-    writePix(4,2,0);
-    writePix(0,3,255);
-    writePix(1,3,0);
-    writePix(2,3,0);
-    writePix(3,3,0);
-    writePix(4,3,255);
-    writePix(0,4,255);
-    writePix(1,4,255);
-    writePix(2,4,255);
-    writePix(3,4,255);
-    writePix(4,4,255);
-  }
-  else if(letter=='R'){
-    writePix(0,0,255);
-    writePix(1,0,255);
-    writePix(2,0,255);
-    writePix(3,0,255);
-    writePix(4,0,255);
-    writePix(0,1,255);
-    writePix(1,1,0);
-    writePix(2,1,0);
-    writePix(3,1,0);
-    writePix(4,1,255);
-    writePix(0,2,255);
-    writePix(1,2,255);
-    writePix(2,2,255);
-    writePix(3,2,255);
-    writePix(4,2,255);
-    writePix(0,3,255);
-    writePix(1,3,255);
-    writePix(2,3,0);
-    writePix(3,3,0);
-    writePix(4,3,0);
-    writePix(0,4,255);
-    writePix(1,4,0);
-    writePix(2,4,255);
-    writePix(3,4,255);
-    writePix(4,4,0);
-  }
-  else if(letter=='Y'){
-    writePix(0,0,255);
-    writePix(1,0,0);
-    writePix(2,0,0);
-    writePix(3,0,0);
-    writePix(4,0,255);
-    writePix(0,1,255);
-    writePix(1,1,0);
-    writePix(2,1,0);
-    writePix(3,1,0);
-    writePix(4,1,255);
-    writePix(0,2,0);
-    writePix(1,2,255);
-    writePix(2,2,0);
-    writePix(3,2,255);
-    writePix(4,2,0);
-    writePix(0,3,0);
-    writePix(1,3,0);
-    writePix(2,3,255);
-    writePix(3,3,0);
-    writePix(4,3,0);
-    writePix(0,4,0);
-    writePix(1,4,0);
-    writePix(2,4,255);
-    writePix(3,4,0);
-    writePix(4,4,0);
-  }
-  else if(letter=='G'){
-    writePix(0,0,255);
-    writePix(1,0,255);
-    writePix(2,0,255);
-    writePix(3,0,255);
-    writePix(4,0,255);
-    writePix(0,1,255);
-    writePix(1,1,0);
-    writePix(2,1,0);
-    writePix(3,1,0);
-    writePix(4,1,0);
-    writePix(0,2,255);
-    writePix(1,2,0);
-    writePix(2,2,0);
-    writePix(3,2,255);
-    writePix(4,2,255);
-    writePix(0,3,255);
-    writePix(1,3,0);
-    writePix(2,3,0);
-    writePix(3,3,0);
-    writePix(4,3,255);
-    writePix(0,4,255);
-    writePix(1,4,255);
-    writePix(2,4,255);
-    writePix(3,4,255);
-    writePix(4,4,255);
-  }
-  else{ // X
-    writePix(0,0,255);
-    writePix(1,0,0);
-    writePix(2,0,0);
-    writePix(3,0,0);
-    writePix(4,0,255);
-    writePix(0,1,0);
-    writePix(1,1,255);
-    writePix(2,1,0);
-    writePix(3,1,255);
-    writePix(4,1,0);
-    writePix(0,2,0);
-    writePix(1,2,0);
-    writePix(2,2,255);
-    writePix(3,2,0);
-    writePix(4,2,0);
-    writePix(0,3,0);
-    writePix(1,3,255);
-    writePix(2,3,0);
-    writePix(3,3,255);
-    writePix(4,3,0);
-    writePix(0,4,255);
-    writePix(1,4,0);
-    writePix(2,4,0);
-    writePix(3,4,0);
-    writePix(4,4,255);
-  }
 }
 //Request value from pixel in array
 inline uint8_t askPix(int x,int y){
@@ -257,53 +62,6 @@ void writePix(int x,int y,int Y){
   fb->buf[offset] = Y;
 }
 
-void setup() { //Not important for understanding
-  Serial.begin(115200);
-  Wire.begin(0x55); // Initialize I2C (Slave Mode: address=0x55 )
-  Wire.onRequest(I2C_TxHandler);
-
-  camera_config_t config;
-  config.ledc_channel = LEDC_CHANNEL_0;
-  config.ledc_timer = LEDC_TIMER_0;
-  config.pin_d0 = Y2_GPIO_NUM;
-  config.pin_d1 = Y3_GPIO_NUM;
-  config.pin_d2 = Y4_GPIO_NUM;
-  config.pin_d3 = Y5_GPIO_NUM;
-  config.pin_d4 = Y6_GPIO_NUM;
-  config.pin_d5 = Y7_GPIO_NUM;
-  config.pin_d6 = Y8_GPIO_NUM;
-  config.pin_d7 = Y9_GPIO_NUM;
-  config.pin_xclk = XCLK_GPIO_NUM;
-  config.pin_pclk = PCLK_GPIO_NUM;
-  config.pin_vsync = VSYNC_GPIO_NUM;
-  config.pin_href = HREF_GPIO_NUM;
-  config.pin_sscb_sda = SIOD_GPIO_NUM;
-  config.pin_sscb_scl = SIOC_GPIO_NUM;
-  config.pin_pwdn = PWDN_GPIO_NUM;
-  config.pin_reset = RESET_GPIO_NUM;
-  config.xclk_freq_hz = 20000000;
-  config.frame_size = FRAMESIZE_96X96;
-  config.pixel_format = PIXFORMAT_YUV422;
-  config.grab_mode = CAMERA_GRAB_WHEN_EMPTY;
-  config.fb_location = CAMERA_FB_IN_PSRAM;
-  config.jpeg_quality = 12;
-  config.fb_count = 1;
-  
-
-
-  // camera init
-  esp_err_t err = esp_camera_init(&config);
-  if (err != ESP_OK) {
-    Serial.printf("Camera init failed with error 0x%x", err);
-    return;
-  }
-
-  //diese settings generieren wiederholbare ergebnisse
-  sensor_t * s = esp_camera_sensor_get();
-  s->set_whitebal(s, 0); //schaltet auto white balance aus.
-  s->set_awb_gain(s, 0); //schaltet auto gain aus
-  s->set_contrast(s, 2); //setzt kontrast auf maximum
-}
 char floorColour(){
   w=fb->width;
   h=fb->height;
@@ -358,6 +116,54 @@ char floorColour(){
   else if(greatest==sumWhite){return 'W';}
   else if(greatest==sumBlue){return 'B';}
   else{return 'R';}
+}
+
+void setup() { //Not important for understanding
+  Serial.begin(115200);
+  Wire.begin(0x55); // Initialize I2C (Slave Mode: address=0x55 )
+  Wire.onRequest(I2C_TxHandler);
+
+  camera_config_t config;
+  config.ledc_channel = LEDC_CHANNEL_0;
+  config.ledc_timer = LEDC_TIMER_0;
+  config.pin_d0 = Y2_GPIO_NUM;
+  config.pin_d1 = Y3_GPIO_NUM;
+  config.pin_d2 = Y4_GPIO_NUM;
+  config.pin_d3 = Y5_GPIO_NUM;
+  config.pin_d4 = Y6_GPIO_NUM;
+  config.pin_d5 = Y7_GPIO_NUM;
+  config.pin_d6 = Y8_GPIO_NUM;
+  config.pin_d7 = Y9_GPIO_NUM;
+  config.pin_xclk = XCLK_GPIO_NUM;
+  config.pin_pclk = PCLK_GPIO_NUM;
+  config.pin_vsync = VSYNC_GPIO_NUM;
+  config.pin_href = HREF_GPIO_NUM;
+  config.pin_sscb_sda = SIOD_GPIO_NUM;
+  config.pin_sscb_scl = SIOC_GPIO_NUM;
+  config.pin_pwdn = PWDN_GPIO_NUM;
+  config.pin_reset = RESET_GPIO_NUM;
+  config.xclk_freq_hz = 20000000;
+  config.frame_size = FRAMESIZE_96X96;
+  config.pixel_format = PIXFORMAT_YUV422;
+  config.grab_mode = CAMERA_GRAB_WHEN_EMPTY;
+  config.fb_location = CAMERA_FB_IN_PSRAM;
+  config.jpeg_quality = 12;
+  config.fb_count = 1;
+  
+
+
+  // camera init
+  esp_err_t err = esp_camera_init(&config);
+  if (err != ESP_OK) {
+    Serial.printf("Camera init failed with error 0x%x", err);
+    return;
+  }
+
+  //diese settings generieren wiederholbare ergebnisse
+  sensor_t * s = esp_camera_sensor_get();
+  s->set_whitebal(s, 0); //schaltet auto white balance aus.
+  s->set_awb_gain(s, 0); //schaltet auto gain aus
+  s->set_contrast(s, 2); //setzt kontrast auf maximum
 }
 
 void loop() {
